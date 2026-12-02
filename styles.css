@@ -193,6 +193,8 @@ input:focus-visible {
 
 /* The big moon softly glows and floats up and down. */
 .big-moon {
+  display: block;       /* its own line, so it always sits above the text */
+  margin: 0 auto;       /* centered */
   width: 6rem;
   height: 6rem;
   filter: drop-shadow(0 0 1.5rem rgba(201, 195, 240, 0.6));
