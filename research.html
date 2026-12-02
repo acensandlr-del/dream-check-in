@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Dream Check-in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Shared header: same on every page ===== -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">
+      <!-- Small crescent moon: a full circle with a second circle "cut out" of it -->
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+      </svg>
+      Dream Check-in
+    </a>
+
+    <!-- aria-current="page" tells the browser (and screen readers) which page you are on -->
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="checkin.html">Check-in</a></li>
+        <li><a href="playlist.html">Playlist</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>What the research says</h1>
+    <p class="hint">Scientists are still learning. Think of these as clues.</p>
+
+    <!-- Each fact is a card: a picture first, then a short headline,
+         then one small line with the citation.
+         Each citation is a link to its entry on the Sources page. -->
+
+    <!-- ===== Fact 1: a grid of 250 dots, one lit up ===== -->
+    <section class="card fact">
+      <p class="stat">1 in 250</p>
+      <!-- research.js draws the 250 dots in here -->
+      <div class="dot-grid" id="dot-grid" role="img"
+           aria-label="250 dots. Only one is lit up."></div>
+      <p class="caption">people say they have never remembered a dream (<a href="sources.html#schmidt">Schmidt</a>).</p>
+    </section>
+
+    <!-- ===== Fact 2: the dream journal quote ===== -->
+    <section class="card fact">
+      <span class="big-icon" aria-hidden="true">📓</span>
+      <h2>Writing dreams down might help</h2>
+      <blockquote>“Simply keeping a dream journal or being encouraged to recall dreams can dramatically increase dream recall frequency in low dream recallers.”</blockquote>
+      <p class="caption">Dream researcher Michael Schredl (qtd. in <a href="sources.html#schmidt">Schmidt</a>)</p>
+    </section>
+
+    <!-- ===== Fact 3: stress → bad dreams → bad morning ===== -->
+    <section class="card fact">
+      <ol class="flow">
+        <li><span class="flow-icon" aria-hidden="true">😣</span>Stressful day</li>
+        <li><span class="flow-icon" aria-hidden="true">🌩️</span>Negative dreams</li>
+        <li><span class="flow-icon" aria-hidden="true">😞</span>Worse morning</li>
+      </ol>
+      <h2>Stress seems to follow you to bed</h2>
+      <p class="caption">A study by Christopher Barnes found work stress can lead to negative dreams and a worse mood the next morning (<a href="sources.html#kromer">Kromer</a>).</p>
+    </section>
+
+    <!-- ===== Fact 4: events vs. feelings ===== -->
+    <section class="card fact">
+      <div class="compare">
+        <div>
+          <span class="big-icon" aria-hidden="true">📅</span>
+          What happened
+          <p class="mark-no">✕ not replayed</p>
+        </div>
+        <div>
+          <span class="big-icon" aria-hidden="true">💗</span>
+          How it felt
+          <p class="mark-yes">✓ shows up</p>
+        </div>
+      </div>
+      <h2>Dreams seem to keep the feelings</h2>
+      <p class="caption">Dreams don't seem to replay your day, but the feelings from it show up in them (<a href="sources.html#maggiolini">Maggiolini et al.</a>).</p>
+    </section>
+
+    <div class="button-row">
+      <a class="button" href="checkin.html">See it for yourself</a>
+    </div>
+  </main>
+
+  <footer>
+    Made by a student, for students. Sleep well. 🌙
+  </footer>
+
+  <!-- Draws the 250-dot picture -->
+  <script src="research.js"></script>
+</body>
+</html>

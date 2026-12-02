@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Dream Check-in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Shared header: same on every page ===== -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">
+      <!-- Small crescent moon: a full circle with a second circle "cut out" of it -->
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+      </svg>
+      Dream Check-in
+    </a>
+
+    <!-- aria-current="page" tells the browser (and screen readers) which page you are on -->
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="checkin.html">Check-in</a></li>
+        <li><a href="playlist.html">Playlist</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hook">
+    <!-- Big glowing moon: the same moon shape as the header, just larger -->
+    <svg class="big-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+    </svg>
+
+    <!-- Names the audience right away -->
+    <p class="eyebrow">For first-years running on too little sleep</p>
+    <h1>Do you remember your dreams?</h1>
+    <p>Your day and your dreams might be connected. Let's find out.</p>
+
+    <!-- How it works, shown as three pictures instead of a paragraph -->
+    <ol class="steps">
+      <li><span class="step-icon" aria-hidden="true">🌙</span>Night check-in</li>
+      <li><span class="step-icon" aria-hidden="true">☀️</span>Morning check-in</li>
+      <li>
+        <!-- three tiny circles, like the ones on the Check-in page -->
+        <span class="step-icon mini-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        See your week
+      </li>
+    </ol>
+
+    <div class="button-row">
+      <a class="button" href="checkin.html">Try the check-in</a>
+      <a class="button button-outline" href="playlist.html">Listen to the playlist</a>
+    </div>
+  </main>
+
+  <footer>
+    Made by a student, for students. Sleep well. 🌙
+  </footer>
+</body>
+</html>

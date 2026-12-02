@@ -1,0 +1,591 @@
+/* =========================================================
+   styles.css — one stylesheet shared by every page
+   ========================================================= */
+
+/* ---------- 1. Color variables ----------
+   I keep every color in one place so the whole site
+   stays calm and consistent. Change a color here and it
+   changes everywhere. */
+:root {
+  --navy: #1B2340;        /* page background */
+  --navy-light: #252F52;  /* cards and form boxes */
+  --lavender: #C9C3F0;    /* main text and buttons */
+  --lavender-soft: #9E98C9; /* quieter text, like hints */
+  --purple-dark: #4B2E83; /* high stress */
+  --yellow-light: #FFF3B0;/* good morning mood */
+}
+
+/* ---------- 2. Basic page setup ---------- */
+:root {
+  color-scheme: dark;     /* tells the browser our page is dark, so form controls match */
+}
+
+* {
+  box-sizing: border-box; /* padding stays inside the width */
+}
+
+/* Anything with the "hidden" attribute stays hidden,
+   even if another rule gives it a display value. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--lavender);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;       /* extra line space = easier to read */
+}
+
+/* Keeps text in a narrow column so lines are short and calm. */
+main {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+h1, h2 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem; margin-top: 0; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; }
+
+a { color: var(--lavender); }
+
+/* ---------- 3. Header with moon and stars ---------- */
+.site-header {
+  position: relative;   /* lets the stars sit inside it */
+  overflow: hidden;
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--navy-light);
+}
+
+/* Faint stars: each radial-gradient draws one tiny dot.
+   The percentages are where each star sits. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 30%, white, transparent),
+    radial-gradient(1px 1px at 22% 70%, white, transparent),
+    radial-gradient(1.5px 1.5px at 35% 20%, white, transparent),
+    radial-gradient(1px 1px at 58% 80%, white, transparent),
+    radial-gradient(1.5px 1.5px at 70% 25%, white, transparent),
+    radial-gradient(1px 1px at 82% 60%, white, transparent),
+    radial-gradient(1.5px 1.5px at 92% 35%, white, transparent);
+}
+
+.site-title {
+  position: relative;  /* sits on top of the stars */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.moon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---------- 4. Navigation (same on every page) ---------- */
+.site-nav ul {
+  position: relative;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;          /* wraps onto two lines on phones */
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--lavender-soft);
+  padding: 0.25rem 0;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {   /* the page you are on */
+  color: var(--lavender);
+  border-bottom: 2px solid var(--lavender);
+}
+
+/* ---------- 5. Buttons ---------- */
+.button,
+button {
+  display: inline-block;
+  background: var(--lavender);
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;     /* pill shape */
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover { opacity: 0.85; }
+
+/* Outline version for the second choice. */
+.button-outline {
+  background: transparent;
+  color: var(--lavender);
+  border: 2px solid var(--lavender);
+}
+
+/* Small, quiet button (used for "clear my data"). */
+.button-quiet {
+  background: transparent;
+  color: var(--lavender-soft);
+  padding: 0.25rem 0;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Keyboard users can always see where they are. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--yellow-light);
+  outline-offset: 3px;
+}
+
+/* ---------- 6. Home page hook ---------- */
+.hook {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.hook h1 { font-size: 2.4rem; }
+
+/* Small pill above the headline that names who the site is for. */
+.eyebrow {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid var(--lavender-soft);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--lavender-soft);
+}
+.hook .button-row { justify-content: center; }
+
+/* The big moon softly glows and floats up and down. */
+.big-moon {
+  width: 6rem;
+  height: 6rem;
+  filter: drop-shadow(0 0 1.5rem rgba(201, 195, 240, 0.6));
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.5rem); }
+}
+
+/* People who turn off motion in their settings get a still moon. */
+@media (prefers-reduced-motion: reduce) {
+  .big-moon { animation: none; }
+}
+
+/* "How it works" as three icons in a row. */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.steps li {
+  width: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--lavender-soft);
+}
+
+.step-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--navy-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Three tiny circles: high stress, middle, good mood. */
+.mini-dots { gap: 3px; }
+
+.mini-dots i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+.mini-dots i:nth-child(1) { background: var(--purple-dark); }
+.mini-dots i:nth-child(2) { background: var(--lavender-soft); }
+.mini-dots i:nth-child(3) { background: var(--yellow-light); }
+
+/* ---------- 7. Cards (forms, facts, playlist box) ---------- */
+.card {
+  background: var(--navy-light);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card h2 { margin-top: 0; }
+
+/* ---------- 8. Check-in forms ---------- */
+label,
+legend {
+  display: block;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Yes / No: real radio buttons that look like pill buttons.
+   The round radio dot is hidden, and the <span> next to it
+   gets filled in when that choice is picked. */
+.choices {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.choice {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-weight: 400;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;               /* hidden, but still works with the keyboard */
+}
+
+.choice span {
+  display: inline-block;
+  padding: 0.5rem 1.75rem;
+  border: 2px solid var(--lavender-soft);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.choice input:checked + span {   /* the picked choice */
+  background: var(--lavender);
+  border-color: var(--lavender);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--yellow-light);
+  outline-offset: 3px;
+}
+
+/* Little faces/words under each end of a slider or color bar. */
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--lavender-soft);
+  margin-top: 0.25rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--lavender);
+}
+
+input[type="number"] {
+  width: 6rem;
+  padding: 0.5rem;
+  font: inherit;
+  border-radius: 0.5rem;
+  border: 1px solid var(--lavender-soft);
+  background: var(--navy);
+  color: var(--lavender);
+}
+
+input[type="radio"] { accent-color: var(--lavender); }
+
+.hint {
+  font-size: 0.95rem;
+  color: var(--lavender-soft);
+  margin: 0.25rem 0 0;
+}
+
+.slider-value { font-weight: 600; }
+
+form button { margin-top: 1.5rem; }
+
+.saved-message {
+  min-height: 1.7em;      /* saves space so the page doesn't jump */
+  margin: 0.75rem 0 0;
+  color: var(--yellow-light);
+}
+
+/* ---------- 9. The 7-day row of circles ---------- */
+.week-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--lavender-soft);
+}
+
+.dot {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px dashed var(--lavender-soft); /* empty day = dashed ring */
+}
+
+.dot.filled { border: none; }
+
+/* Color key: the same 5 colors as COLORS in checkin.js,
+   blended from dark purple to light yellow. */
+.scale-bar {
+  height: 0.75rem;
+  margin-top: 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, #4B2E83, #6E58A8, #9E98C9, #D9CFA0, #FFF3B0);
+}
+
+/* Legend under the circles. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend .dot {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* "Yes, delete / Cancel" box under "Clear my data" */
+.confirm-clear {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--navy);
+}
+
+.confirm-clear p {
+  width: 100%;
+  margin: 0;
+}
+
+/* ---------- 10. Spotify player ---------- */
+.spotify-player {
+  display: block;
+  margin-top: 2rem;
+  border: none;
+  border-radius: 12px;  /* rounded corners like the rest of the site */
+}
+
+/* ---------- 11. Research fact cards ---------- */
+/* Each card: picture on top, short headline, small caption. */
+.fact {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.fact h2 { margin: 1.25rem 0 0.5rem; }
+
+.caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--lavender-soft);
+}
+
+.big-icon {
+  display: block;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+/* Fact 1: big number + 250 dots */
+.stat {
+  margin: 0 0 1rem;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--yellow-light);
+}
+
+.dot-grid {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);  /* 25 across × 10 down = 250 */
+  gap: 4px;
+  max-width: 22rem;
+  margin: 0 auto 1rem;
+}
+
+.dot-grid span {
+  aspect-ratio: 1;           /* keeps each dot a perfect circle */
+  border-radius: 50%;
+  background: var(--lavender-soft);
+  opacity: 0.35;
+}
+
+.dot-grid span.lit {         /* the 1 in 250 */
+  background: var(--yellow-light);
+  opacity: 1;
+  box-shadow: 0 0 8px var(--yellow-light);
+}
+
+/* Fact 2: the quote */
+blockquote {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Fact 3: three icons with arrows between them */
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.flow li {
+  position: relative;
+  width: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* An arrow after every icon except the last one. */
+.flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -1.25rem;
+  top: 1.1rem;
+  color: var(--lavender-soft);
+}
+
+.flow-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+/* Fact 4: two boxes side by side */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.compare > div {
+  background: var(--navy);
+  border-radius: 0.75rem;
+  padding: 1rem 0.5rem;
+  font-size: 0.95rem;
+}
+
+.compare p { margin: 0.25rem 0 0; }
+
+.mark-no  { color: var(--lavender-soft); }
+.mark-yes { color: var(--yellow-light); font-weight: 600; }
+
+/* ---------- 12. Works Cited (MLA hanging indent) ---------- */
+.works-cited {
+  list-style: none;
+  padding: 0;
+}
+
+.works-cited li {
+  padding-left: 2rem;      /* every line moves in... */
+  text-indent: -2rem;      /* ...except the first one */
+  margin-bottom: 1.25rem;
+  overflow-wrap: anywhere; /* long web addresses wrap instead of running off a phone screen */
+  scroll-margin-top: 1.5rem;  /* a little space above when a link jumps here */
+}
+
+/* When you click a citation like (Schmidt) on another page,
+   ":target" is the entry it jumped to. We softly highlight it. */
+.works-cited li:target {
+  background: var(--navy-light);
+  box-shadow: 0 0 0 0.6rem var(--navy-light); /* spreads the highlight a bit */
+  border-radius: 0.25rem;
+}
+
+/* ---------- 13. Footer ---------- */
+footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--lavender-soft);
+  padding: 2rem 1.5rem;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playlist · Dream Check-in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Shared header: same on every page ===== -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">
+      <!-- Small crescent moon: a full circle with a second circle "cut out" of it -->
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+      </svg>
+      Dream Check-in
+    </a>
+
+    <!-- aria-current="page" tells the browser (and screen readers) which page you are on -->
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="checkin.html">Check-in</a></li>
+        <li><a href="playlist.html" aria-current="page">Playlist</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Wind-down playlist</h1>
+    <p>Stress might follow you into your dreams (<a href="sources.html#kromer">Kromer</a>). This Soft Mix, made for me by Spotify, can help you slow down first.</p>
+
+    <!-- ===================================================
+         Spotify player (embed code from Spotify:
+         Share → Embed playlist → Copy).
+         - "theme=0" at the end of the link = dark player,
+           so it matches the navy page.
+         - title="..." tells screen readers what this box is.
+         - loading="lazy" waits to load the player until you
+           scroll near it, so the page opens faster.
+         To use a different playlist, swap the long code after
+         /playlist/ for the new playlist's code.
+         =================================================== -->
+    <iframe
+      class="spotify-player"
+      title="Soft Mix playlist on Spotify"
+      src="https://open.spotify.com/embed/playlist/37i9dQZF1EIcNUtFW3CJZc?theme=0"
+      width="100%"
+      height="352"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      allowfullscreen
+      loading="lazy"></iframe>
+
+    <div class="button-row">
+      <a class="button" href="checkin.html">Then do your night check-in</a>
+    </div>
+  </main>
+
+  <footer>
+    Made by a student, for students. Sleep well. 🌙
+  </footer>
+</body>
+</html>

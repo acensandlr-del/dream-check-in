@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources · Dream Check-in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Shared header: same on every page ===== -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">
+      <!-- Small crescent moon: a full circle with a second circle "cut out" of it -->
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+      </svg>
+      Dream Check-in
+    </a>
+
+    <!-- aria-current="page" tells the browser (and screen readers) which page you are on -->
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="checkin.html">Check-in</a></li>
+        <li><a href="playlist.html">Playlist</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="sources.html" aria-current="page">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Works Cited</h1>
+
+    <!-- ===================================================
+         MLA Works Cited: only the sources this site cites.
+         - Alphabetical order by author's last name.
+         - <i>...</i> makes the "container" italic
+           (the journal, magazine, website, or show).
+         - Each web address is also a link (<a href="...">)
+           so readers can click straight to the source.
+         - Each <li> has an id (like id="schmidt"), so a citation
+           on another page can link right to it: sources.html#schmidt
+         - The CSS adds the hanging indent for you.
+         =================================================== -->
+    <ul class="works-cited">
+      <li id="kromer">Kromer, Ed. “Dream Job?” <i>Foster School of Business</i>, 15 Feb. 2022, <a href="https://foster.uw.edu/news/dream-job/">foster.uw.edu/news/dream-job/</a>.</li>
+
+      <li id="maggiolini">Maggiolini, Alfio, et al. “Content Analysis of Dreams and Waking Narratives.” <i>Dreaming</i>, vol. 20, no. 1, 2010, pp. 60–76, <a href="https://doi.org/10.1037/a0018824">doi.org/10.1037/a0018824</a>.</li>
+
+      <li id="schmidt">Schmidt, Megan. “Why Some of Us Remember Dreams While Others Rarely Do.” <i>Discover Magazine</i>, 24 July 2019, <a href="https://www.discovermagazine.com/why-do-some-people-always-remember-their-dreams-while-others-almost-never-40355">www.discovermagazine.com/why-do-some-people-always-remember-their-dreams-while-others-almost-never-40355</a>.</li>
+    </ul>
+
+    <!-- MLA calls sources you read but didn't cite "Works Consulted." -->
+    <h2>Works Consulted</h2>
+    <ul class="works-cited">
+      <li id="barbeau">Barbeau, Kheana, et al. “Dreamers’ Evaluation of the Emotional Valence of Their Day-to-Day Dreams Is Indicative of Some Mood Regulation Function.” <i>Frontiers in Behavioral Neuroscience</i>, vol. 16, 2022, article 947396, <a href="https://doi.org/10.3389/fnbeh.2022.947396">doi.org/10.3389/fnbeh.2022.947396</a>.</li>
+
+      <li id="elce">Elce, Valentina, et al. “The Individual Determinants of Morning Dream Recall.” <i>Communications Psychology</i>, vol. 3, 2025, article 25, <a href="https://doi.org/10.1038/s44271-025-00191-z">doi.org/10.1038/s44271-025-00191-z</a>.</li>
+
+      <li id="garcia-navarro">Garcia-Navarro, Lulu, host. “Boredom and Anxiety Add Up to Vivid Pandemic Dreams.” <i>Weekend Edition Sunday</i>, NPR, 26 Apr. 2020, <a href="https://www.npr.org/transcripts/845085063">www.npr.org/transcripts/845085063</a>.</li>
+
+      <li id="khan">Khan, Ayesha Zahid, and Ayesha Umar. “Prevalence of Dreaming Experiences Among Young Adults: Association with Sleep Quality and Personality Traits.” <i>International Journal of Social Science Archives</i>, vol. 6, no. 3, Dec. 2023, pp. 51–67.</li>
+    </ul>
+  </main>
+
+  <footer>
+    Made by a student, for students. Sleep well. 🌙
+  </footer>
+</body>
+</html>
